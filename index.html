@@ -2999,10 +2999,12 @@
     ensureAudio();
     document.getElementById('welcome-overlay').classList.add('hidden');
     saveMicResumeSnapshot('play');
-    await toggleMicrophone(true);
+    // Start playback immediately; request the mic in the background so a
+    // pending permission prompt never blocks the song from starting.
     state.playing = true;
     state.lastFrameTime = performance.now();
     updatePlayPauseIcon();
+    toggleMicrophone(true);
   });
 
   document.getElementById('start-tuner-first').addEventListener('click', async () => {
