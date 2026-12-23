@@ -883,7 +883,7 @@
       // Section starts: Intro 4, Verse 1 36, Chorus 1 68, Verse 2 100, Chorus 2 132, Outro 164.
       lyrics: [
         { beat: 4, text: '♪ Intro' },
-        // Verse 1 (36-68)
+        // Verse 1 (36-68): two A-G-D-A cycles
         { beat: 36, text: 'Love, love is a verb' },
         { beat: 40, text: 'Love is a doing word' },
         { beat: 44, text: 'Fearless on my breath' },
@@ -2077,10 +2077,20 @@
     }
 
     const beat = state.songBeat;
+    // A line with a `gap` holds until (beat + gap) before the next line may
+    // appear, so instrumental pauses and held notes between phrases are
+    // respected instead of rushing on. Effective start of each line is
+    // max(its own beat, previous line's beat + previous line's gap).
     let idx = -1;
+    let effectiveStart = 0;
     for (let i = 0; i < lines.length; i++) {
-      if (lines[i].beat <= beat) idx = i;
-      else break;
+      const start = Math.max(lines[i].beat, effectiveStart);
+      if (beat >= start) {
+        idx = i;
+        effectiveStart = start + (lines[i].gap || 0);
+      } else {
+        break;
+      }
     }
 
     if (idx === lastLyricIndex && song.id === lastLyricSongId) return;
