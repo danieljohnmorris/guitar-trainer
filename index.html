@@ -305,6 +305,11 @@
       Microphone ready
     </div>
 
+    <!-- Section Navigation (Left Side) -->
+    <div id="section-nav" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 flex flex-col gap-1.5 z-20">
+      <!-- Populated by JS -->
+    </div>
+
     <!-- BOTTOM BAR: Play/Pause, Restart, Minimap Pill, Finger-Legend Hand -->
     <div class="w-full flex items-center justify-between gap-2 sm:gap-5 px-1 sm:px-4 pb-1">
       <!-- Left Transport: Play/Pause + Quick Restart -->
@@ -870,18 +875,23 @@
           return out;
         };
 
+        const shortChorus = [[cF, 4], [cG, 4], [cA, 4], [cA, 4]];
+        const longChorus = [[cF, 4], [cDm, 4], [cG, 4], [cA, 4]];
+        const verse2Groove = [[cF, 4], [cDm, 4], [cG, 4], [cA, 4], [cF, 4], [cDm, 4], [cG, 4], [cA, 4]];
+        const verse3Groove = [[cF, 4], [cDm, 4], [cG, 4], [cA, 4], [cF, 4], [cDm, 4], [cG, 4], [cA, 4], [cA, 4], [cG, 4], [cD, 4], [cA, 4], [cA, 4], [cG, 4], [cD, 4], [cA, 4]];
+
         return createChartBuilder([
           { label: 'Intro', steps: repeat(mainGroove, 2) },
           { label: 'Verse 1', steps: repeat(mainGroove, 2) },
-          { label: 'Chorus 1', steps: chorusGroove },
-          { label: 'Verse 2', steps: repeat(mainGroove, 2) },
-          { label: 'Chorus 2', steps: chorusGroove },
-          { label: 'Verse 3', steps: repeat(mainGroove, 2) },
+          { label: 'Chorus 1', steps: shortChorus },
+          { label: 'Verse 2', steps: verse2Groove },
+          { label: 'Chorus 2', steps: longChorus },
+          { label: 'Verse 3', steps: verse3Groove },
           { label: 'Outro', steps: [...repeat(mainGroove, 1), [cA, 4]] }
         ]);
       },
       // Beat-synced lyrics. Beats are absolute chart beats (4-beat count-in).
-      // Section starts: Intro 4, Verse 1 36, Chorus 1 68, Verse 2 100, Chorus 2 132, Verse 3 164, Outro 196.
+      // Section starts: Intro 4, Verse 1 36, Chorus 1 68, Verse 2 84, Chorus 2 116, Verse 3 132, Outro 196.
       lyrics: [
         { beat: 4, text: '♪ Intro' },
         // Verse 1 (36-68): A G D A | A G D A — "Fearless on my breath" holds 44-51
@@ -891,36 +901,33 @@
         { beat: 52, text: 'Gentle impulsion', gap: 4 },
         { beat: 56, text: 'Shakes me, makes me lighter', gap: 4 },
         { beat: 60, text: 'Fearless on my breath', gap: 4 },
-        // Chorus 1 (68-100): F G A A | F Dm G A
+        // Chorus 1 (68-84): F G A A
         { beat: 68, text: 'Teardrop on the fire', gap: 4 },
         { beat: 72, text: 'Fearless on my breath', gap: 4 },
-        { beat: 76, text: 'Night, night after day', gap: 4 },
-        { beat: 80, text: 'Black flowers blossom', gap: 4 },
-        { beat: 84, text: 'Fearless on my breath', gap: 4 },
+        // Verse 2 (84-116): F Dm G A | F Dm G A
+        { beat: 84, text: 'Night, night after day', gap: 4 },
         { beat: 88, text: 'Black flowers blossom', gap: 4 },
         { beat: 92, text: 'Fearless on my breath', gap: 4 },
-        // Verse 2 (100-132): A G D A | A G D A
-        { beat: 100, text: 'Water is my eye', gap: 4 },
-        { beat: 104, text: 'Most faithful mirror', gap: 4 },
-        { beat: 108, text: 'Fearless on my breath', gap: 4 },
+        { beat: 96, text: 'Black flowers blossom', gap: 4 },
+        { beat: 100, text: 'Fearless on my breath', gap: 4 },
+        // Chorus 2 (116-132): F Dm G A
         { beat: 116, text: 'Teardrop on the fire', gap: 4 },
-        { beat: 120, text: 'Of a confession', gap: 4 },
-        { beat: 124, text: 'Fearless on my breath', gap: 4 },
-        { beat: 128, text: 'Most faithful mirror', gap: 4 },
-        // Chorus 2 (132-164): F G A A | F Dm G A
-        { beat: 132, text: 'Night, night after day', gap: 4 },
-        { beat: 136, text: 'Black flowers blossom', gap: 4 },
+        { beat: 120, text: 'Fearless on my breath', gap: 4 },
+        // Verse 3 (132-196): F Dm G A | F Dm G A | A G D A | A G D A
+        { beat: 132, text: 'Water is my eye', gap: 4 },
+        { beat: 136, text: 'Most faithful mirror', gap: 4 },
         { beat: 140, text: 'Fearless on my breath', gap: 4 },
-        { beat: 144, text: 'Black flowers blossom', gap: 4 },
-        { beat: 148, text: 'Fearless on my breath', gap: 4 },
-        { beat: 152, text: 'Teardrop on the fire', gap: 4 },
-        { beat: 156, text: 'Fearless on my breath', gap: 4 },
-        // Verse 3 (164-196): A G D A | A G D A
+        { beat: 144, text: 'Teardrop on the fire', gap: 4 },
+        { beat: 148, text: 'Of a confession', gap: 4 },
+        { beat: 152, text: 'Fearless on my breath', gap: 4 },
+        { beat: 156, text: 'Most faithful mirror', gap: 4 },
+        { beat: 160, text: 'Fearless on my breath', gap: 4 },
         { beat: 164, text: 'Teardrop on the fire', gap: 4 },
         { beat: 168, text: 'Fearless on my breath', gap: 4 },
-        { beat: 172, text: "You're stumbling in the dark", gap: 4 },
-        { beat: 176, text: "You're stumbling in the dark", gap: 4 },
-        { beat: 180, text: "You're stumbling in the dark" }
+        // Outro (196-216): A G D A | A
+        { beat: 196, text: "You're stumbling in the dark", gap: 4 },
+        { beat: 200, text: "You're stumbling in the dark", gap: 4 },
+        { beat: 204, text: "You're stumbling in the dark" }
       ]
     }
   };
@@ -2596,6 +2603,7 @@
     analyzeMicrophone();
     updateChordCards();
     updateLyrics();
+    updateSectionNavHighlight();
     drawStage(dt);
     requestAnimationFrame(gameLoop);
   }
@@ -2631,6 +2639,7 @@
     updateChordCards();
     updateLyrics();
     buildSectionJumpPills();
+    buildSectionNav();
   }
 
   function selectSong(songId) {
@@ -2781,6 +2790,45 @@
         showToast('Jumped to ' + sec.label);
       });
       container.appendChild(btn);
+    });
+  }
+
+  function buildSectionNav() {
+    const container = document.getElementById('section-nav');
+    if (!container || !state.chart) return;
+    container.innerHTML = '';
+    state.chart.sections.forEach((sec, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'section-nav-btn px-2.5 py-1.5 rounded-lg bg-slate-900/25 hover:bg-slate-900/40 text-[11px] font-bold text-white/85 backdrop-blur-md transition cursor-pointer whitespace-nowrap';
+      btn.textContent = sec.label;
+      btn.dataset.sectionIdx = idx;
+      btn.addEventListener('click', () => {
+        seekToBeat(sec.startBeat);
+        showToast('Jumped to ' + sec.label);
+      });
+      container.appendChild(btn);
+    });
+    updateSectionNavHighlight();
+  }
+
+  function updateSectionNavHighlight() {
+    if (!state.chart) return;
+    const container = document.getElementById('section-nav');
+    if (!container) return;
+    const buttons = container.querySelectorAll('.section-nav-btn');
+    let activeIdx = 0;
+    for (let i = 0; i < state.chart.sections.length; i++) {
+      if (state.songBeat >= state.chart.sections[i].startBeat) {
+        activeIdx = i;
+      }
+    }
+    buttons.forEach((btn, idx) => {
+      if (idx === activeIdx) {
+        btn.className = 'section-nav-btn px-2.5 py-1.5 rounded-lg bg-white/90 text-slate-900 text-[11px] font-extrabold shadow-md transition cursor-pointer whitespace-nowrap';
+      } else {
+        btn.className = 'section-nav-btn px-2.5 py-1.5 rounded-lg bg-slate-900/25 hover:bg-slate-900/40 text-[11px] font-bold text-white/85 backdrop-blur-md transition cursor-pointer whitespace-nowrap';
+      }
     });
   }
 
