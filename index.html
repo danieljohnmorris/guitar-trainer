@@ -133,7 +133,8 @@
     .tuner-string-btn:active {
       transform: scale(0.94);
     }
-    /* Beat-synced lyric overlay */
+    /* Beat-synced lyric overlay. Vertical position is measured and set by
+       positionLyrics() (JS) so it never collides with the HUD top bar. */
     #lyrics-overlay {
       position: fixed;
       left: 50%;
@@ -147,8 +148,6 @@
     }
     @media (max-width: 767px) {
       #lyrics-overlay {
-        top: auto;
-        bottom: calc(52vh + 28px);
         width: min(92vw, 560px);
       }
     }
@@ -2039,6 +2038,27 @@
     }
   }
 
+  // Place the lyric pill in the clear band between the HUD top bar and the
+  // fretboard highway. When that band is too short (small viewports), fall
+  // back to overlapping the top edge of the highway, which is visually calm.
+  function positionLyrics() {
+    const overlay = document.getElementById('lyrics-overlay');
+    if (!overlay) return;
+    const pill = overlay.querySelector('.lyric-pill');
+    const pillH = pill ? pill.offsetHeight : 64;
+    const topBar = document.querySelector('.hud-layer .flex.items-start.justify-between');
+    const topBarBottom = topBar ? topBar.getBoundingClientRect().bottom : 96;
+    const boardTop = window.innerHeight * 0.48;
+    const bandH = boardTop - topBarBottom;
+    let top;
+    if (bandH >= pillH + 24) {
+      top = topBarBottom + (bandH - pillH) / 2;
+    } else {
+      top = Math.max(topBarBottom + 8, boardTop - pillH / 2);
+    }
+    overlay.style.top = Math.round(top) + 'px';
+  }
+
   // Beat-synced lyrics: show the current line and the next line, keyed to
   // chart beats so they stay in sync at any tempo and after seeks/restarts.
   let lastLyricIndex = -2;
@@ -2078,6 +2098,7 @@
       nextEl.textContent = idx + 1 < lines.length ? lines[idx + 1].text : '';
       overlay.style.opacity = '1';
     }
+    positionLyrics();
   }
 
   // =========================================================================
@@ -2187,6 +2208,7 @@
     canvas.width = Math.floor(window.innerWidth * dpr);
     canvas.height = Math.floor(window.innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    positionLyrics();
 
     const miniRect = document.getElementById('minimap-track').getBoundingClientRect();
     miniCanvas.width = Math.max(100, Math.floor(miniRect.width * dpr));
