@@ -876,21 +876,22 @@
           { label: 'Chorus 1', steps: chorusGroove },
           { label: 'Verse 2', steps: repeat(mainGroove, 2) },
           { label: 'Chorus 2', steps: chorusGroove },
+          { label: 'Verse 3', steps: repeat(mainGroove, 2) },
           { label: 'Outro', steps: [...repeat(mainGroove, 1), [cA, 4]] }
         ]);
       },
       // Beat-synced lyrics. Beats are absolute chart beats (4-beat count-in).
-      // Section starts: Intro 4, Verse 1 36, Chorus 1 68, Verse 2 100, Chorus 2 132, Outro 164.
+      // Section starts: Intro 4, Verse 1 36, Chorus 1 68, Verse 2 100, Chorus 2 132, Verse 3 164, Outro 196.
       lyrics: [
         { beat: 4, text: '♪ Intro' },
-        // Verse 1 (36-68): two A-G-D-A cycles, each phrase holds through the bar
+        // Verse 1 (36-68): A G D A | A G D A — "Fearless on my breath" holds 44-51
         { beat: 36, text: 'Love, love is a verb', gap: 4 },
         { beat: 40, text: 'Love is a doing word', gap: 4 },
         { beat: 44, text: 'Fearless on my breath', gap: 4 },
         { beat: 52, text: 'Gentle impulsion', gap: 4 },
         { beat: 56, text: 'Shakes me, makes me lighter', gap: 4 },
         { beat: 60, text: 'Fearless on my breath', gap: 4 },
-        // Chorus 1 (68-100)
+        // Chorus 1 (68-100): F G A A | F Dm G A
         { beat: 68, text: 'Teardrop on the fire', gap: 4 },
         { beat: 72, text: 'Fearless on my breath', gap: 4 },
         { beat: 76, text: 'Night, night after day', gap: 4 },
@@ -898,7 +899,7 @@
         { beat: 84, text: 'Fearless on my breath', gap: 4 },
         { beat: 88, text: 'Black flowers blossom', gap: 4 },
         { beat: 92, text: 'Fearless on my breath', gap: 4 },
-        // Verse 2 (100-132)
+        // Verse 2 (100-132): A G D A | A G D A
         { beat: 100, text: 'Water is my eye', gap: 4 },
         { beat: 104, text: 'Most faithful mirror', gap: 4 },
         { beat: 108, text: 'Fearless on my breath', gap: 4 },
@@ -906,7 +907,7 @@
         { beat: 120, text: 'Of a confession', gap: 4 },
         { beat: 124, text: 'Fearless on my breath', gap: 4 },
         { beat: 128, text: 'Most faithful mirror', gap: 4 },
-        // Chorus 2 (132-164)
+        // Chorus 2 (132-164): F G A A | F Dm G A
         { beat: 132, text: 'Night, night after day', gap: 4 },
         { beat: 136, text: 'Black flowers blossom', gap: 4 },
         { beat: 140, text: 'Fearless on my breath', gap: 4 },
@@ -914,7 +915,7 @@
         { beat: 148, text: 'Fearless on my breath', gap: 4 },
         { beat: 152, text: 'Teardrop on the fire', gap: 4 },
         { beat: 156, text: 'Fearless on my breath', gap: 4 },
-        // Outro (164-184)
+        // Verse 3 (164-196): A G D A | A G D A
         { beat: 164, text: 'Teardrop on the fire', gap: 4 },
         { beat: 168, text: 'Fearless on my breath', gap: 4 },
         { beat: 172, text: "You're stumbling in the dark", gap: 4 },
