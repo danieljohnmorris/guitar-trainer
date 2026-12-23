@@ -306,7 +306,7 @@
     </div>
 
     <!-- Section Navigation (Left Side) -->
-    <div id="section-nav" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 flex flex-col gap-1.5 z-20">
+    <div id="section-nav" class="interactive absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 flex flex-col gap-1.5 z-20">
       <!-- Populated by JS -->
     </div>
 
@@ -2804,12 +2804,29 @@
       btn.textContent = sec.label;
       btn.dataset.sectionIdx = idx;
       btn.addEventListener('click', () => {
-        seekToBeat(sec.startBeat);
+        jumpToSectionWithCountIn(sec);
         showToast('Jumped to ' + sec.label);
       });
       container.appendChild(btn);
     });
     updateSectionNavHighlight();
+  }
+
+  function jumpToSectionWithCountIn(sec) {
+    if (!state.chart) return;
+    const targetBeat = Math.max(0, sec.startBeat - 4);
+    state.songBeat = targetBeat;
+    state.lastScheduledBeatInt = Math.floor(targetBeat) - 1;
+    state.lastScheduledEighthInt = Math.floor(targetBeat * 2) - 1;
+    state.waitingForChord = false;
+    // Mark all events before the section target as past so Wait Mode and misses don't interrupt
+    state.chart.events.forEach((ev) => {
+      ev.status = ev.beat < sec.startBeat ? 'past' : 'upcoming';
+    });
+    state.currentDiagramChord = null;
+    state.nextDiagramChord = null;
+    updateChordCards();
+    updateLyrics();
   }
 
   function updateSectionNavHighlight() {
